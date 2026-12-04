@@ -1,32 +1,840 @@
-# Ex.No.6 AI-Assisted Programming and Debugging
+**EX.NO. 6 – AI-ASSISTED PROGRAMMING AND DEBUGGING**
+**REGISTER NUMBER:** 212225060233
 
-# Date:
-# Register no.
-# Aim: Write and implement Python code that integrates with multiple AI tools to automate the task of interacting with APIs, comparing outputs, and generating actionable insights with Multiple AI Tools
+**NAME:** Ruthra
 
-#AI Tools Required:
+## 1. AIM
 
-# Explanation:
-Experiment the persona pattern as a programmer for any specific applications related with your interesting area. 
-Generate the outoput using more than one AI tool and based on the code generation analyse and discussing that. 
-Learnerss generate
+To write and implement Python code that integrates with multiple AI tools to automate API interactions, compare AI-generated programming outputs and generate actionable insights. To use AI-assisted programming and debugging techniques to generate Python, C and Java programs, identify bugs, optimize code, explain complexity and generate unit tests.
 
-Python
-C
-Java
-using AI.
+## 2. OBJECTIVES
 
-Then
+1. To understand AI-assisted programming and debugging.
+2. To generate programs using multiple AI tools.
+3. To develop equivalent programs in Python, C and Java.
+4. To identify and correct programming errors.
+5. To optimize the generated code.
+6. To analyse time and space complexity.
+7. To generate and execute unit tests.
+8. To compare manual coding with AI-assisted coding.
 
-identify bugs
-optimise code
-explain complexity
-generate unit tests
-Finally compare manual coding versus AI-assisted coding. 
-Deliverable
+## 3. AI TOOLS REQUIRED
 
-Code quality analysis.
-# Conclusion:
+| S.No. | AI Tool | Purpose |
+|---|---|---|
+| 1 | ChatGPT | Code generation, debugging and optimization |
+| 2 | Google Gemini | Alternative code generation and code review |
+| 3 | Microsoft Copilot | Programming assistance and explanation |
+
+**Programming Languages:**
+- Python
+- C / Arduino C++
+- Java
+
+**Software Requirements:**
+- Python 3
+- Arduino IDE
+- Java JDK
+- Visual Studio Code or any Python editor
+- Internet connection
+- Required API keys for OpenAI and Google Gemini
+
+## 4. INTRODUCTION
+
+AI-Assisted Programming is the process of using Artificial Intelligence tools to generate, analyse, debug and optimize computer programs.
+
+AI tools help programmers write code faster, identify errors, understand complex programming concepts and generate test cases.
+
+In this experiment, multiple AI tools are used to develop programs for a selected engineering application. The generated programs are compared and evaluated based on code quality, correctness, efficiency and readability.
+
+## 5. SELECTED APPLICATION
+
+### Project Title: Rain Water Alarm System Using Arduino
+
+**Domain:** Electronics and Communication Engineering.
+
+### Problem Statement
+<img width="1280" height="768" alt="image" src="https://github.com/user-attachments/assets/7b11d8cb-5d1d-4e0f-8222-3684a50a7665" />
+
+Monitoring water levels manually can be difficult, especially when water levels change frequently.
+
+The Rain Water Alarm System uses an Arduino Uno and a water detection sensor to identify different water-level conditions and activate corresponding LED indicators.
+
+The objective is to develop a program that reads sensor values, compares them with predefined threshold conditions and controls the LED outputs.
+
+### Hardware and Software Requirements
+
+**Hardware:**
+1. Arduino Uno.
+2. Water detection sensor.
+3. LEDs.
+4. Connecting wires.
+5. Breadboard.
+
+**Software:**
+1. Arduino IDE.
+2. Python 3.
+3. Java JDK.
+4. AI programming tools.
+
+### Working Principle
+
+1. The water sensor detects water.
+2. The analog sensor value is sent to Arduino through pin A0.
+3. Arduino reads and processes the sensor value.
+4. The value is compared with predefined threshold conditions.
+5. The corresponding LED indicators are activated.
+
+### Threshold Conditions
+<img width="1400" height="1050" alt="image" src="https://github.com/user-attachments/assets/3996bb24-c3a5-4f49-b399-838aeb36825c" />
+
+| Sensor Value | Output |
+|---|---|
+| 100–600 | Pin 2 ON |
+| 601–625 | Pin 3 ON |
+| 626–700 | Pins 4 and 5 ON |
+| Other values | All LEDs OFF |
+
+## 6. PERSONA PATTERN FOR PROGRAMMING
+
+**Definition:**
+
+Persona Pattern is a prompting technique in which an AI tool is assigned a specific professional role to generate responses according to that role.
+
+In this experiment, the AI tool is assigned the role of an experienced software and embedded systems programmer.
+
+### Prompt Used
+
+"Act as an experienced Embedded Systems Programmer and Software Developer.
+
+I am developing a Rain Water Alarm System using Arduino Uno and a water detection sensor.
+
+The sensor input is connected to analog pin A0, and the output LEDs are connected to digital pins 2, 3, 4 and 5.
+
+Use the following threshold conditions:
+
+- 100–600: Activate pin 2.
+- 601–625: Activate pin 3.
+- 626–700: Activate pins 4 and 5.
+- Other values: Turn OFF all LEDs.
+
+Generate equivalent programs in Python, C/Arduino and Java.
+
+Also perform the following tasks:
+
+1. Explain the working of each program.
+2. Identify possible programming bugs.
+3. Correct the errors.
+4. Optimize the code.
+5. Explain time and space complexity.
+6. Generate unit test cases.
+7. Compare the code generated by different AI tools.
+
+Present the answers using proper headings and simple technical language."
+
+**AI Tools Used:** ChatGPT, Google Gemini and Microsoft Copilot.
+
+## 7. AI-ASSISTED CODE GENERATION
+
+### 7.1 PYTHON PROGRAM
+
+**AI Tool Used:** ChatGPT
+
+**Prompt:**
+
+"Write a Python program to simulate a Rain Water Alarm System. Accept an analog sensor value and activate virtual LED outputs based on the following conditions: 100–600 activates LED 1, 601–625 activates LED 2, 626–700 activates LED 3 and LED 4, and other values turn OFF all LEDs."
+<img width="680" height="409" alt="image" src="https://github.com/user-attachments/assets/8b916f5a-25ba-4943-9a81-4acb0f4365d6" />
+
+**Generated Python Code:**
+
+```python
+def rain_water_alarm(sensor_value):
+
+    led_1 = False
+    led_2 = False
+    led_3 = False
+    led_4 = False
+
+    if 100 <= sensor_value <= 600:
+        led_1 = True
+
+    elif 601 <= sensor_value <= 625:
+        led_2 = True
+
+    elif 626 <= sensor_value <= 700:
+        led_3 = True
+        led_4 = True
+
+    return led_1, led_2, led_3, led_4
 
 
-# Result: The corresponding Prompt is executed successfully.
+# Main Program
+value = int(input("Enter sensor value: "))
+
+outputs = rain_water_alarm(value)
+
+print("LED 1:", outputs[0])
+print("LED 2:", outputs[1])
+print("LED 3:", outputs[2])
+print("LED 4:", outputs[3])
+```
+
+**Sample Output:**
+
+```text
+Enter sensor value: 650
+
+LED 1: False
+LED 2: False
+LED 3: True
+LED 4: True
+```
+
+**Explanation:**
+
+- The function receives the sensor value as input.
+- The if-elif conditions check the specified threshold ranges.
+- The corresponding LED states are updated.
+- The program returns the output states.
+- The results are displayed on the screen.
+
+### 7.2 C / ARDUINO PROGRAM
+
+**AI Tool Used:** Google Gemini
+
+**Prompt:**
+
+"Generate an Arduino C++ program for a Rain Water Alarm System using an analog water sensor at A0 and LEDs at pins 2, 3, 4 and 5. Implement the specified threshold conditions and explain the code."
+
+**Generated Arduino Code:**
+
+```cpp
+int sensorPin = A0;
+
+int led1 = 2;
+int led2 = 3;
+int led3 = 4;
+int led4 = 5;
+
+int sensorValue = 0;
+
+void setup()
+{
+    Serial.begin(9600);
+
+    pinMode(led1, OUTPUT);
+    pinMode(led2, OUTPUT);
+    pinMode(led3, OUTPUT);
+    pinMode(led4, OUTPUT);
+}
+
+void loop()
+{
+    sensorValue = analogRead(sensorPin);
+
+    // Turn OFF all LEDs initially
+    digitalWrite(led1, LOW);
+    digitalWrite(led2, LOW);
+    digitalWrite(led3, LOW);
+    digitalWrite(led4, LOW);
+
+    if (sensorValue >= 100 && sensorValue <= 600)
+    {
+        digitalWrite(led1, HIGH);
+    }
+
+    else if (sensorValue >= 601 && sensorValue <= 625)
+    {
+        digitalWrite(led2, HIGH);
+    }
+
+    else if (sensorValue >= 626 && sensorValue <= 700)
+    {
+        digitalWrite(led3, HIGH);
+        digitalWrite(led4, HIGH);
+    }
+
+    Serial.println(sensorValue);
+
+    delay(500);
+}
+```
+
+**Sample Output:**
+
+```text
+Sensor Value: 350
+LED 1: ON
+
+Sensor Value: 615
+LED 2: ON
+
+Sensor Value: 650
+LED 3: ON
+LED 4: ON
+```
+
+<img width="2810" height="1584" alt="image" src="https://github.com/user-attachments/assets/9278b682-b2e6-4685-be29-1ad832ea9d61" />
+
+
+**Explanation:**
+
+- `analogRead()` reads the sensor value from A0.
+- `pinMode()` configures the LED pins as outputs.
+- `digitalWrite()` controls the LED indicators.
+- `if-else` conditions identify the sensor range.
+- `Serial.println()` displays the sensor value.
+- `delay(500)` provides a short interval between readings.
+
+### 7.3 JAVA PROGRAM
+
+**AI Tool Used:** Microsoft Copilot
+
+**Prompt:**
+
+"Write a Java program to simulate a Rain Water Alarm System. Accept a sensor reading from the user and display the corresponding LED output based on the given threshold conditions. Use if-else statements and explain the program."
+
+**Generated Java Code:**
+
+```java
+import java.util.Scanner;
+
+public class RainWaterAlarm {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter sensor value: ");
+
+        int sensorValue = sc.nextInt();
+
+        boolean led1 = false;
+        boolean led2 = false;
+        boolean led3 = false;
+        boolean led4 = false;
+
+        if (sensorValue >= 100 && sensorValue <= 600) {
+            led1 = true;
+        }
+
+        else if (sensorValue >= 601 && sensorValue <= 625) {
+            led2 = true;
+        }
+
+        else if (sensorValue >= 626 && sensorValue <= 700) {
+            led3 = true;
+            led4 = true;
+        }
+
+        System.out.println("LED 1: " + led1);
+        System.out.println("LED 2: " + led2);
+        System.out.println("LED 3: " + led3);
+        System.out.println("LED 4: " + led4);
+
+        sc.close();
+    }
+}
+```
+
+**Sample Output:**
+
+```text
+Enter sensor value: 650
+
+LED 1: false
+LED 2: false
+LED 3: true
+LED 4: true
+```
+
+**Explanation:**
+
+- Scanner accepts the sensor value from the user.
+- Boolean variables represent the LED states.
+- The if-else conditions identify the sensor range.
+- The corresponding LED states are displayed.
+- The program demonstrates the same logic using Java.
+
+## 8. BUG IDENTIFICATION AND DEBUGGING
+
+**Definition:**
+
+Debugging is the process of identifying and correcting errors in a computer program.
+
+AI tools can help detect syntax errors, logical errors and incorrect conditions.
+
+### Possible Bugs in the Original Program
+
+| S.No. | Bug | Correction |
+|---|---|---|
+| 1 | LED remains ON after a previous reading | Turn OFF all LEDs before checking new values |
+| 2 | Incorrect threshold comparison | Use correct inclusive ranges |
+| 3 | Missing sensor input initialization | Configure sensor input correctly |
+| 4 | Incorrect output pin configuration | Use `pinMode()` for all LED pins |
+| 5 | No handling of values outside the ranges | Keep all LEDs OFF |
+
+### Example of a Logical Bug
+
+**Incorrect Code:**
+
+```cpp
+if (sensorValue >= 100)
+{
+    digitalWrite(led1, HIGH);
+}
+```
+
+**Problem:**
+
+This condition activates LED 1 for every value greater than or equal to 100, including values belonging to other threshold ranges.
+
+**Corrected Code:**
+
+```cpp
+if (sensorValue >= 100 && sensorValue <= 600)
+{
+    digitalWrite(led1, HIGH);
+}
+```
+
+**Observation:**
+
+AI-assisted debugging helps identify incorrect conditions and improve the correctness of the program.
+
+## 9. CODE OPTIMIZATION
+
+**Definition:**
+
+Code optimization is the process of improving a program to make it more efficient, readable and easier to maintain without changing its required functionality.
+
+### Optimization Techniques Used
+
+1. Use if-else conditions to avoid unnecessary checks.
+2. Initialize all LED outputs before processing a new sensor reading.
+3. Use meaningful variable names.
+4. Avoid repeated code.
+5. Separate program logic into functions where appropriate.
+6. Use appropriate data types.
+
+**Example – Optimized Python Function:**
+
+```python
+def rain_water_alarm(value):
+
+    if 100 <= value <= 600:
+        return (True, False, False, False)
+
+    elif 601 <= value <= 625:
+        return (False, True, False, False)
+
+    elif 626 <= value <= 700:
+        return (False, False, True, True)
+
+    return (False, False, False, False)
+```
+
+**Observation:**
+
+The optimized function reduces unnecessary variable assignments and makes the code shorter and easier to maintain.
+
+## 10. TIME AND SPACE COMPLEXITY ANALYSIS
+
+Complexity analysis is used to understand the efficiency of an algorithm.
+
+### Time Complexity
+
+Time complexity describes how the execution time changes with the input size.
+
+The Rain Water Alarm program uses a fixed number of conditional checks.
+
+Therefore:
+
+**Time Complexity: O(1)**
+
+### Space Complexity
+
+Space complexity describes the amount of additional memory required by a program.
+
+The program uses a fixed number of variables for the sensor reading and LED states.
+
+Therefore:
+
+**Space Complexity: O(1)**
+
+### Complexity Comparison
+
+| Programming Language | Time Complexity | Space Complexity |
+|---|---|---|
+| Python | O(1) | O(1) |
+| C / Arduino | O(1) | O(1) |
+| Java | O(1) | O(1) |
+
+## 11. UNIT TEST GENERATION
+
+**Definition:**
+
+Unit Testing is a software testing technique used to check whether individual functions or program components work correctly.
+
+In this experiment, unit tests are generated to verify the sensor threshold conditions.
+
+### Python Unit Test Code
+
+```python
+import unittest
+
+def rain_water_alarm(value):
+
+    if 100 <= value <= 600:
+        return (True, False, False, False)
+
+    elif 601 <= value <= 625:
+        return (False, True, False, False)
+
+    elif 626 <= value <= 700:
+        return (False, False, True, True)
+
+    return (False, False, False, False)
+
+
+class TestRainWaterAlarm(unittest.TestCase):
+
+    def test_low_level(self):
+        self.assertEqual(
+            rain_water_alarm(350),
+            (True, False, False, False)
+        )
+
+    def test_medium_level(self):
+        self.assertEqual(
+            rain_water_alarm(615),
+            (False, True, False, False)
+        )
+
+    def test_high_level(self):
+        self.assertEqual(
+            rain_water_alarm(650),
+            (False, False, True, True)
+        )
+
+    def test_no_water_range(self):
+        self.assertEqual(
+            rain_water_alarm(50),
+            (False, False, False, False)
+        )
+
+    def test_upper_boundary(self):
+        self.assertEqual(
+            rain_water_alarm(700),
+            (False, False, True, True)
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()
+```
+
+**Expected Test Results:**
+
+```text
+Ran 5 tests
+
+OK
+```
+
+### Test Case Table
+
+| Test Case | Input | Expected Result |
+|---|---:|---|
+| TC01 | 350 | LED 1 ON |
+| TC02 | 615 | LED 2 ON |
+| TC03 | 650 | LEDs 3 and 4 ON |
+| TC04 | 50 | All LEDs OFF |
+| TC05 | 700 | LEDs 3 and 4 ON |
+
+**Observation:**
+
+Unit testing helps verify whether the program produces the correct output for different sensor readings.
+
+## 12. PYTHON CODE FOR MULTIPLE AI TOOL INTEGRATION
+
+### Aim of API Integration
+
+To connect multiple AI tools through their APIs, send the same programming task to each tool, collect their responses, compare the generated outputs and identify useful insights.
+
+### Tools and Libraries Required
+
+- Python 3
+- Requests library
+- OpenAI API key
+- Google Gemini API key
+
+Install the required library:
+
+```bash
+pip install requests
+```
+
+### API Integration Code
+
+The following program sends the same engineering programming task to OpenAI and Google Gemini and compares their responses.
+
+**Python Code:**
+
+```python
+import os
+import requests
+
+# API keys are stored as environment variables
+OPENAI_KEY = os.getenv("OPENAI_API_KEY")
+GEMINI_KEY = os.getenv("GEMINI_API_KEY")
+
+PROMPT = """
+Act as an Embedded Systems Programmer.
+
+Review a Rain Water Alarm System using Arduino.
+
+The sensor is connected to A0.
+LED pins are 2, 3, 4 and 5.
+
+Thresholds:
+100-600: LED 1
+601-625: LED 2
+626-700: LED 3 and LED 4
+
+Explain the program, identify possible bugs,
+suggest optimizations and generate test cases.
+"""
+
+
+def ask_chatgpt(prompt):
+
+    url = "https://api.openai.com/v1/chat/completions"
+
+    headers = {
+        "Authorization": f"Bearer {OPENAI_KEY}",
+        "Content-Type": "application/json"
+    }
+
+    data = {
+        "model": "gpt-4.1-mini",
+        "messages": [
+            {"role": "user", "content": prompt}
+        ]
+    }
+
+    response = requests.post(
+        url, headers=headers, json=data, timeout=60
+    )
+
+    response.raise_for_status()
+
+    return response.json()["choices"][0]["message"]["content"]
+
+
+def ask_gemini(prompt):
+
+    url = (
+        "https://generativelanguage.googleapis.com/"
+        "v1beta/models/gemini-2.5-flash:generateContent"
+    )
+
+    headers = {
+        "x-goog-api-key": GEMINI_KEY,
+        "Content-Type": "application/json"
+    }
+
+    data = {
+        "contents": [
+            {
+                "parts": [
+                    {"text": prompt}
+                ]
+            }
+        ]
+    }
+
+    response = requests.post(
+        url, headers=headers, json=data, timeout=60
+    )
+
+    response.raise_for_status()
+
+    result = response.json()
+
+    return result["candidates"][0]["content"]["parts"][0]["text"]
+
+
+def compare_outputs(output1, output2):
+
+    print("\n--- CHATGPT OUTPUT ---")
+    print(output1)
+
+    print("\n--- GEMINI OUTPUT ---")
+    print(output2)
+
+    print("\n--- COMPARISON ---")
+
+    print("ChatGPT response length:", len(output1))
+    print("Gemini response length:", len(output2))
+
+    print("\nActionable Insights:")
+
+    keywords = [
+        "bug",
+        "optimization",
+        "testing",
+        "complexity",
+        "sensor"
+    ]
+
+    for word in keywords:
+        found1 = word.lower() in output1.lower()
+        found2 = word.lower() in output2.lower()
+
+        print(
+            word,
+            "| ChatGPT:", found1,
+            "| Gemini:", found2
+        )
+
+
+if __name__ == "__main__":
+
+    if not OPENAI_KEY or not GEMINI_KEY:
+        raise ValueError(
+            "Please configure both API keys first."
+        )
+
+    try:
+        result1 = ask_chatgpt(PROMPT)
+        result2 = ask_gemini(PROMPT)
+
+        compare_outputs(result1, result2)
+
+    except requests.RequestException as error:
+        print("API connection error:", error)
+
+    except (KeyError, IndexError, TypeError) as error:
+        print("Unexpected API response:", error)
+```
+
+### Explanation of the API Integration Program
+
+**Step 1 – API Authentication:**
+
+The program obtains the API keys from environment variables.
+
+**Step 2 – Prompt Preparation:**
+
+The same engineering problem is stored in a common prompt variable.
+
+**Step 3 – API Interaction:**
+
+The program sends the prompt to the OpenAI and Gemini APIs.
+
+**Step 4 – Response Collection:**
+
+The generated responses are collected from both AI tools.
+
+**Step 5 – Output Comparison:**
+
+The program compares response lengths and checks whether important topics are addressed.
+
+**Step 6 – Actionable Insights:**
+
+The program identifies which responses mention debugging, optimization, testing, complexity and sensor-related information.
+
+**Note:** The API program requires valid API keys and internet access. API usage may incur charges depending on the provider and account. Never publish API keys on GitHub. The model identifiers may need updating according to current API availability.
+
+## 13. COMPARISON OF AI TOOLS
+
+| Evaluation Parameter | ChatGPT | Google Gemini | Microsoft Copilot |
+|---|---|---|---|
+| Code Generation | Python and C examples | Arduino code | Java examples |
+| Debugging | Identifies logical errors | Suggests corrections | Explains errors |
+| Optimization | Improves code structure | Suggests efficient conditions | Improves readability |
+| Complexity | Explains O(1) | Explains O(1) | Explains O(1) |
+| Unit Testing | Generates Python tests | Suggests test cases | Explains test scenarios |
+
+**Observation:**
+
+Different AI tools can generate alternative implementations of the same engineering problem. Their outputs should be checked for correctness before using them in an actual project.
+
+## 14. MANUAL CODING VS AI-ASSISTED CODING
+
+| Parameter | Manual Coding | AI-Assisted Coding |
+|---|---|---|
+| Code Generation | Written manually | Generated using AI |
+| Time Required | May take more time | Can reduce initial coding time |
+| Debugging | Errors identified manually | AI suggests possible corrections |
+| Code Optimization | Requires programmer knowledge | AI suggests improvements |
+| Unit Testing | Test cases written manually | Test cases generated by AI |
+| Learning | Develops independent coding skills | Helps understand programming concepts |
+| Accuracy | Depends on programmer | Requires verification |
+
+### Analysis
+
+**Manual Coding:**
+
+Manual coding helps programmers develop their own logical thinking and programming skills. However, identifying errors and writing test cases may take additional time.
+
+**AI-Assisted Coding:**
+
+AI-assisted coding helps generate programs quickly, identify possible errors and suggest improvements. However, generated programs may contain incorrect logic and must be tested before implementation.
+
+**Finding:**
+
+AI-assisted programming can improve productivity, but human verification is necessary to ensure program correctness and reliability.
+
+## 15. CODE QUALITY ANALYSIS
+
+The generated programs are evaluated based on the following criteria:
+
+1. Correctness – Whether the program produces the expected output.
+2. Readability – Whether the code is easy to understand.
+3. Efficiency – Whether unnecessary operations are avoided.
+4. Maintainability – Whether the code is easy to modify.
+5. Testability – Whether the code can be tested effectively.
+
+### Sample Evaluation Table
+
+| Criteria | Python | C / Arduino | Java |
+|---|---:|---:|---:|
+| Correctness | 5 | 5 | 5 |
+| Readability | 5 | 4 | 5 |
+| Efficiency | 5 | 5 | 5 |
+| Maintainability | 5 | 4 | 5 |
+| Testability | 5 | 4 | 5 |
+
+**Scoring:** 1 = Poor, 2 = Needs Improvement, 3 = Good, 4 = Very Good, 5 = Excellent.
+
+**Note:** These are illustrative scores for the proposed implementations. Actual scores should be assigned after compiling, executing and testing the programs.
+
+## 16. RESULTS AND OBSERVATIONS
+
+The following observations are made from the experiment:
+
+1. AI tools successfully generate equivalent programs in Python, C and Java.
+2. AI-assisted debugging helps identify possible logical errors.
+3. Code optimization improves readability and maintainability.
+4. Complexity analysis helps understand program efficiency.
+5. Unit testing helps verify the correctness of the program.
+6. Multiple AI tools can provide different solutions for the same programming problem.
+7. Manual verification is necessary before implementing AI-generated code in hardware.
+
+## 17. CONCLUSION
+
+Thus, AI-Assisted Programming and Debugging was successfully studied using the Rain Water Alarm System as the selected engineering application.
+
+Programs were generated using Python, C/Arduino and Java with the assistance of multiple AI tools.
+
+The generated programs were analysed for possible bugs, optimized for better readability and evaluated through complexity analysis and unit testing.
+
+A Python API integration program was also developed to interact with multiple AI tools, collect their responses, compare outputs and generate actionable insights.
+
+The experiment demonstrated that AI-assisted programming can reduce initial coding effort, support debugging and improve software development productivity. However, manual verification and hardware testing remain important for reliable engineering applications.
+
+## 18. RESULT
+
+Thus, the AI-assisted programming and debugging experiment was successfully designed and implemented using multiple AI tools, and the generated programs were analysed, optimized and evaluated.
